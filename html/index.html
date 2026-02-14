@@ -134,9 +134,10 @@
     .accordion-header {
       width: 100%; padding: 1.25rem 1.5rem; background: none; border: none;
       color: var(--white); font-size: 1.05rem; font-weight: 600;
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: flex-start; justify-content: space-between;
       cursor: pointer; text-align: left; transition: background .2s;
     }
+    .accordion-header > span:first-child { display: flex; align-items: flex-start; }
     .accordion-header:hover { background: rgba(255,255,255,.05); }
     .accordion-header .step-num {
       background: rgba(255,255,255,.2); border-radius: 50%; width: 32px; height: 32px;
@@ -157,8 +158,12 @@
       background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-lg);
       padding: 2rem; max-width: 950px; margin: 0 auto;
     }
-    .calc-inputs label { display: block; font-weight: 600; font-size: .85rem; color: var(--navy); margin-bottom: .25rem; margin-top: 1rem; }
+    .calc-inputs label { display: block; font-weight: 600; font-size: .85rem; color: var(--navy); margin-bottom: .25rem; margin-top: .5rem; }
     .calc-inputs label:first-child { margin-top: 0; }
+    .calc-inputs .input-row { margin-top: .5rem; }
+    .calc-inputs .input-row label { margin-top: 0; }
+    .calc-inputs .tax-row { margin-top: .5rem; }
+    .calc-inputs .tax-row label { margin-top: 0; }
     .calc-inputs input, .calc-inputs select {
       width: 100%; padding: .6rem .75rem; border: 1px solid #d1d5db; border-radius: 6px;
       font-size: 1rem; transition: border-color .2s;
@@ -177,26 +182,25 @@
     .rate-btn:hover { background: var(--blue); color: var(--white); }
     .rate-btn:first-child { border-radius: 0 6px 0 0; border-bottom: none; }
     .rate-btn:last-child { border-radius: 0 0 6px 0; }
-    .tax-row { display: flex; gap: .5rem; align-items: flex-end; }
-    .tax-row > div:first-child { flex: 1; }
-    .tax-row > div:last-child { flex: 0 0 auto; }
-    .tax-row select { padding: .6rem .5rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: .8rem; background: var(--blue-light); color: var(--navy); font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .tax-row { display: flex; gap: .75rem; align-items: flex-start; }
+    .tax-row > div { flex: 1; }
+    .tax-row select { width: 100%; padding: .6rem .5rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: .8rem; background: var(--blue-light); color: var(--navy); font-weight: 600; cursor: pointer; white-space: nowrap; }
     .tax-row select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(45,109,168,.15); }
     .pmi-toggle { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; }
     .pmi-toggle input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--blue); }
     .calc-results { display: flex; flex-direction: column; justify-content: center; }
-    .monthly-total { text-align: center; margin-bottom: 1.5rem; }
-    .monthly-total .amount { font-size: 2.75rem; font-weight: 800; color: var(--navy); }
-    .monthly-total .label { color: var(--gray); font-size: .9rem; }
-    .breakdown { display: flex; flex-direction: column; gap: .5rem; }
-    .breakdown-row { display: flex; justify-content: space-between; padding: .5rem 0; border-bottom: 1px solid #e5e7eb; font-size: .95rem; }
+    .monthly-total { text-align: center; margin-bottom: .75rem; }
+    .monthly-total .amount { font-size: 2.25rem; font-weight: 800; color: var(--navy); }
+    .monthly-total .label { color: var(--gray); font-size: .85rem; }
+    .breakdown { display: flex; flex-direction: column; gap: 0; }
+    .breakdown-row { display: flex; justify-content: space-between; padding: .3rem 0; border-bottom: 1px solid #e5e7eb; font-size: .9rem; }
     .breakdown-row:last-child { border-bottom: none; font-weight: 700; color: var(--navy); }
-    .breakdown-row .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: .5rem; }
+    .breakdown-row .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: .4rem; }
     .dot-pi { background: var(--navy); }
     .dot-tax { background: #f59e0b; }
     .dot-ins { background: #10b981; }
     .dot-pmi { background: #ef4444; }
-    .total-cost { text-align: center; margin-top: 1.25rem; padding-top: 1rem; border-top: 2px solid var(--blue-light); }
+    .total-cost { text-align: center; margin-top: .75rem; padding-top: .5rem; border-top: 2px solid var(--blue-light); }
     .total-cost .label { font-size: .85rem; color: var(--gray); }
     .total-cost .amount { font-size: 1.25rem; font-weight: 700; color: var(--navy); }
 
@@ -259,8 +263,9 @@
     @media (max-width: 768px) {
       .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--white); flex-direction: column; padding: 1rem 1.5rem; box-shadow: var(--shadow-lg); gap: 0; }
       .nav-links.open { display: flex; }
-      .nav-links li { padding: .75rem 0; border-bottom: 1px solid #e5e7eb; }
-      .nav-links li:last-child { border-bottom: none; }
+      .nav-links li { border: 1px solid #e5e7eb; border-radius: 6px; margin-bottom: .25rem; }
+      .nav-links li:last-child { margin-bottom: 0; }
+      .nav-links li a { display: block; padding: .75rem 1rem; font-size: 1.17rem; }
       .nav-toggle { display: block; }
 
       .hero { padding: 7rem 1.25rem 3.5rem; }
@@ -272,8 +277,9 @@
       .section-title { font-size: 1.4rem; }
       .about-grid { grid-template-columns: 1fr; gap: 2rem; }
       .testimonials { grid-template-columns: 1fr; }
-      .calc-wrapper { grid-template-columns: 1fr; }
-      .input-row { flex-direction: column; gap: 0; }
+      .calc-wrapper { grid-template-columns: 1fr; padding: 1.25rem; }
+      #calculator .section-subtitle { margin-bottom: 1.5rem; }
+      .input-row { gap: .5rem; }
       .contact-cards { grid-template-columns: 1fr; }
       .amort-table { font-size: .75rem; }
       .amort-table th, .amort-table td { padding: .4rem .5rem; }
@@ -483,29 +489,35 @@
             </div>
           </div>
 
-          <label for="interestRate">Interest Rate (%)</label>
-          <div class="rate-stepper">
-            <input type="text" id="interestRate" value="6.250" inputmode="decimal">
-            <div class="rate-btns">
-              <button type="button" class="rate-btn" id="rateUp" aria-label="Increase rate">&#9650;</button>
-              <button type="button" class="rate-btn" id="rateDown" aria-label="Decrease rate">&#9660;</button>
+          <div class="input-row">
+            <div>
+              <label for="interestRate">Rate (%)</label>
+              <div class="rate-stepper">
+                <input type="text" id="interestRate" value="6.250" inputmode="decimal">
+                <div class="rate-btns">
+                  <button type="button" class="rate-btn" id="rateUp" aria-label="Increase rate">&#9650;</button>
+                  <button type="button" class="rate-btn" id="rateDown" aria-label="Decrease rate">&#9660;</button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <label for="loanTerm">Loan Term</label>
+              <select id="loanTerm">
+                <option value="30" selected>30 Years</option>
+                <option value="20">20 Years</option>
+                <option value="15">15 Years</option>
+              </select>
             </div>
           </div>
 
-          <label for="loanTerm">Loan Term</label>
-          <select id="loanTerm">
-            <option value="30" selected>30 Years</option>
-            <option value="20">20 Years</option>
-            <option value="15">15 Years</option>
-          </select>
-
           <div class="tax-row">
             <div>
-              <label for="propertyTax">Property Tax (annual)</label>
+              <label for="propertyTax">Property Tax</label>
               <input type="text" id="propertyTax" value="3,060" inputmode="decimal">
+              <span style="font-size:.75rem;font-style:italic;color:var(--gray);display:block;margin-top:.2rem;">(annual)</span>
             </div>
             <div>
-              <label for="taxArea" style="white-space:nowrap;">Area Rate</label>
+              <label for="taxArea">Property Tax Rate</label>
               <select id="taxArea">
                 <option value="">Custom</option>
                 <option value="0.99">Branson (0.99%)</option>
@@ -517,11 +529,13 @@
                 <option value="1.19">Ozark (1.19%)</option>
                 <option value="1.23">Rogersville (1.23%)</option>
               </select>
+              <span style="font-size:.75rem;font-style:italic;color:var(--gray);display:block;margin-top:.2rem;">(estimated)</span>
             </div>
           </div>
 
-          <label for="homeInsurance">Homeowner's Insurance (annual)</label>
+          <label for="homeInsurance">Homeowner's Insurance</label>
           <input type="text" id="homeInsurance" value="1,500" inputmode="decimal">
+          <span style="font-size:.75rem;font-style:italic;color:var(--gray);display:block;margin-top:.2rem;">(annual, estimated at 0.5% of home price)</span>
 
           <div class="pmi-toggle">
             <input type="checkbox" id="pmiToggle">
@@ -603,7 +617,7 @@
     <div class="container">
       <p><strong>Equal Housing Lender</strong></p>
       <p>NMLS# 264153</p>
-      <p>&copy; 2025 Erich Edwards. All rights reserved.</p>
+      <p>&copy; 2026 Erich Edwards. All rights reserved.</p>
     </div>
   </footer>
 
@@ -687,15 +701,18 @@
     document.getElementById('propertyTax').addEventListener('input', function () {
       document.getElementById('taxArea').value = '';
     });
-    /* Recalc tax when home price changes and an area is selected */
+    /* Recalc down payment, tax, and insurance when home price changes */
     document.getElementById('homePrice').addEventListener('input', function () {
+      var price = parseNum(this.value);
+      syncDown('percent');
       var sel = document.getElementById('taxArea');
       var rate = parseFloat(sel.value);
       if (rate) {
-        var price = parseNum(this.value);
         var annualTax = Math.round(price * rate / 100);
         document.getElementById('propertyTax').value = annualTax.toLocaleString('en-US');
       }
+      var annualIns = Math.round(price * 0.005);
+      document.getElementById('homeInsurance').value = annualIns.toLocaleString('en-US');
       autoPMI();
     });
 
@@ -904,14 +921,12 @@
     }
 
     function downloadFile(content, filename, mimeType) {
-      var blob = new Blob([content], { type: mimeType });
       var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = 'data:' + mimeType + ';charset=utf-8,' + encodeURIComponent(content);
       a.download = filename;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      URL.revokeObjectURL(a.href);
     }
 
     document.getElementById('exportCSV').addEventListener('click', exportCSV);
