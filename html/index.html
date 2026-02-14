@@ -575,7 +575,7 @@
         </div>
         <div class="export-btns">
           <button class="export-btn" id="exportCSV">&#8615; Export CSV</button>
-          <button class="export-btn" id="exportXLS">&#8615; Export XLS</button>
+          <button class="export-btn" id="exportXLS">&#8615; Export Excel</button>
         </div>
         <div class="amort-table-wrap">
           <table class="amort-table">
@@ -621,6 +621,7 @@
     </div>
   </footer>
 
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.mini.min.js"></script>
   <script>
     /* ---- NAV TOGGLE ---- */
     document.getElementById('navToggle').addEventListener('click', function () {
@@ -903,21 +904,14 @@
 
     function exportXLS() {
       if (amortData.length === 0) return;
-      var xml = '<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?>';
-      xml += '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">';
-      xml += '<Worksheet ss:Name="Amortization"><Table>';
-      xml += '<Row><Cell><Data ss:Type="String">Month</Data></Cell><Cell><Data ss:Type="String">Payment</Data></Cell><Cell><Data ss:Type="String">Principal</Data></Cell><Cell><Data ss:Type="String">Interest</Data></Cell><Cell><Data ss:Type="String">Balance</Data></Cell></Row>';
+      var rows = [['Month', 'Payment', 'Principal', 'Interest', 'Balance']];
       amortData.forEach(function (r) {
-        xml += '<Row>';
-        xml += '<Cell><Data ss:Type="Number">' + r.month + '</Data></Cell>';
-        xml += '<Cell><Data ss:Type="Number">' + r.payment.toFixed(2) + '</Data></Cell>';
-        xml += '<Cell><Data ss:Type="Number">' + r.principal.toFixed(2) + '</Data></Cell>';
-        xml += '<Cell><Data ss:Type="Number">' + r.interest.toFixed(2) + '</Data></Cell>';
-        xml += '<Cell><Data ss:Type="Number">' + r.balance.toFixed(2) + '</Data></Cell>';
-        xml += '</Row>';
+        rows.push([r.month, +r.payment.toFixed(2), +r.principal.toFixed(2), +r.interest.toFixed(2), +r.balance.toFixed(2)]);
       });
-      xml += '</Table></Worksheet></Workbook>';
-      downloadFile(xml, 'amortization-schedule.xls', 'application/vnd.ms-excel');
+      var ws = XLSX.utils.aoa_to_sheet(rows);
+      var wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Amortization');
+      XLSX.writeFile(wb, 'amortization-schedule.xlsx');
     }
 
     function downloadFile(content, filename, mimeType) {
