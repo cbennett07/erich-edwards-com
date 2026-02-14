@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erich Edwards — Branch Manager &amp; Mortgage Broker | Branson, MO</title>
+  <meta name="description" content="Erich Edwards is an experienced mortgage broker in Branson, MO specializing in challenging circumstances. NMLS# 264153. Call 417-353-6823.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1a3a5c;
+      --blue: #2d6da8;
+      --blue-light: #e8f0f8;
+      --gray-light: #f5f7fa;
+      --gray: #6b7280;
+      --gray-dark: #374151;
+      --white: #ffffff;
+      --shadow: 0 2px 8px rgba(0,0,0,0.08);
+      --shadow-lg: 0 4px 16px rgba(0,0,0,0.12);
+      --radius: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--gray-dark);
+      line-height: 1.6;
+      background: var(--white);
+    }
+
+    /* ---- NAV ---- */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      transition: box-shadow .3s;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 1.25rem; height: 64px;
+    }
+    .nav-logo {
+      font-weight: 700; font-size: 1.3rem; color: var(--navy); text-decoration: none;
+      display: flex; align-items: center; gap: .6rem; letter-spacing: .02em;
+    }
+    .nav-logo .logo-icon {
+      width: 44px; height: 44px; background: linear-gradient(135deg, var(--navy), var(--blue));
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(26,58,92,.35); flex-shrink: 0; position: relative;
+    }
+    .nav-logo .logo-icon svg { width: 30px; height: 30px; }
+    .nav-logo .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .nav-logo .logo-name { font-size: 1.15rem; font-weight: 800; background: linear-gradient(135deg, var(--navy), var(--blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .nav-logo .logo-sub { font-size: .6rem; font-weight: 600; color: var(--gray); text-transform: uppercase; letter-spacing: .12em; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--gray-dark); font-size: .9rem; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--navy); margin: 5px 0; transition: .3s; }
+
+    /* ---- HERO ---- */
+    .hero {
+      background: linear-gradient(135deg, rgba(26,58,92,.85) 0%, rgba(45,109,168,.82) 100%),
+        url('https://images.unsplash.com/photo-1592595896616-c37162298647?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: var(--white); padding: 8rem 1.25rem 5rem; text-align: center;
+    }
+    .hero h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: .25rem; }
+    .hero .subtitle { font-size: 1.25rem; opacity: .9; margin-bottom: .5rem; }
+    .hero .tagline { font-size: 1.05rem; opacity: .8; max-width: 600px; margin: 0 auto 1rem; }
+    .hero .nmls { font-size: .85rem; opacity: .7; margin-bottom: 2rem; }
+    .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .75rem 1.75rem; border-radius: var(--radius); font-size: 1rem;
+      font-weight: 600; text-decoration: none; transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+    .btn-white { background: var(--white); color: var(--navy); }
+    .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,.6); }
+    .btn-outline:hover { border-color: var(--white); }
+    .btn-blue { background: var(--blue); color: var(--white); }
+
+    /* ---- SECTIONS ---- */
+    .section { padding: 5rem 1.25rem; }
+    .section-alt { background: var(--gray-light); }
+    .section-blue {
+      background: linear-gradient(135deg, rgba(26,58,92,.9) 0%, rgba(45,109,168,.87) 100%),
+        url('https://images.unsplash.com/photo-1448630360428-65456885c650?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: var(--white);
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-title { font-size: 1.75rem; font-weight: 700; color: var(--navy); margin-bottom: .5rem; text-align: center; }
+    .section-blue .section-title { color: var(--white); }
+    .section-subtitle { text-align: center; color: var(--gray); margin-bottom: 3rem; font-size: 1.05rem; }
+    .section-blue .section-subtitle { color: rgba(255,255,255,.8); }
+
+    /* ---- ABOUT ---- */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .about-text p { margin-bottom: 1rem; }
+    .about-highlights { display: flex; flex-direction: column; gap: 1rem; }
+    .highlight-card {
+      background: var(--white); border-radius: var(--radius); padding: 1.25rem;
+      box-shadow: var(--shadow); border-left: 4px solid var(--blue);
+    }
+    .highlight-card strong { color: var(--navy); display: block; margin-bottom: .25rem; }
+    .rating { font-size: 1.5rem; font-weight: 700; color: var(--navy); margin-bottom: .25rem; }
+    .rating .stars { color: #f59e0b; }
+
+    /* ---- TESTIMONIALS ---- */
+    .testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+    .testimonial {
+      background: var(--white); border-radius: var(--radius); padding: 1.5rem;
+      box-shadow: var(--shadow); position: relative;
+    }
+    .section-alt .testimonial { background: var(--white); }
+    .testimonial::before {
+      content: '\201C'; position: absolute; top: 10px; left: 16px;
+      font-size: 3rem; color: var(--blue); opacity: .2; line-height: 1;
+    }
+    .testimonial p { font-style: italic; margin-bottom: .75rem; padding-top: .5rem; }
+    .testimonial cite { font-style: normal; font-weight: 600; color: var(--navy); font-size: .9rem; }
+
+    /* ---- GUIDE / ACCORDION ---- */
+    .accordion { max-width: 800px; margin: 0 auto; }
+    .accordion-item {
+      background: rgba(255,255,255,.1); border-radius: var(--radius); margin-bottom: .75rem;
+      border: 1px solid rgba(255,255,255,.15); overflow: hidden;
+    }
+    .accordion-header {
+      width: 100%; padding: 1.25rem 1.5rem; background: none; border: none;
+      color: var(--white); font-size: 1.05rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer; text-align: left; transition: background .2s;
+    }
+    .accordion-header:hover { background: rgba(255,255,255,.05); }
+    .accordion-header .step-num {
+      background: rgba(255,255,255,.2); border-radius: 50%; width: 32px; height: 32px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: .85rem; margin-right: 1rem; flex-shrink: 0;
+    }
+    .accordion-header .chevron { transition: transform .3s; font-size: .75rem; }
+    .accordion-item.open .chevron { transform: rotate(180deg); }
+    .accordion-body {
+      max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .35s ease;
+      padding: 0 1.5rem; color: rgba(255,255,255,.85); line-height: 1.7;
+    }
+    .accordion-item.open .accordion-body { max-height: 500px; padding: 0 1.5rem 1.25rem; }
+
+    /* ---- CALCULATOR ---- */
+    .calc-wrapper {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+      background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-lg);
+      padding: 2rem; max-width: 950px; margin: 0 auto;
+    }
+    .calc-inputs label { display: block; font-weight: 600; font-size: .85rem; color: var(--navy); margin-bottom: .25rem; margin-top: 1rem; }
+    .calc-inputs label:first-child { margin-top: 0; }
+    .calc-inputs input, .calc-inputs select {
+      width: 100%; padding: .6rem .75rem; border: 1px solid #d1d5db; border-radius: 6px;
+      font-size: 1rem; transition: border-color .2s;
+    }
+    .calc-inputs input:focus, .calc-inputs select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(45,109,168,.15); }
+    .input-row { display: flex; gap: .75rem; }
+    .input-row > div { flex: 1; }
+    .rate-stepper { display: flex; }
+    .rate-stepper input { border-radius: 6px 0 0 6px; border-right: none; flex: 1; }
+    .rate-btns { display: flex; flex-direction: column; }
+    .rate-btn {
+      background: var(--blue-light); border: 1px solid #d1d5db; color: var(--navy);
+      cursor: pointer; font-size: .55rem; padding: 0; width: 32px; flex: 1;
+      display: flex; align-items: center; justify-content: center; transition: background .15s;
+    }
+    .rate-btn:hover { background: var(--blue); color: var(--white); }
+    .rate-btn:first-child { border-radius: 0 6px 0 0; border-bottom: none; }
+    .rate-btn:last-child { border-radius: 0 0 6px 0; }
+    .tax-row { display: flex; gap: .5rem; align-items: flex-end; }
+    .tax-row > div:first-child { flex: 1; }
+    .tax-row > div:last-child { flex: 0 0 auto; }
+    .tax-row select { padding: .6rem .5rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: .8rem; background: var(--blue-light); color: var(--navy); font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .tax-row select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(45,109,168,.15); }
+    .pmi-toggle { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; }
+    .pmi-toggle input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--blue); }
+    .calc-results { display: flex; flex-direction: column; justify-content: center; }
+    .monthly-total { text-align: center; margin-bottom: 1.5rem; }
+    .monthly-total .amount { font-size: 2.75rem; font-weight: 800; color: var(--navy); }
+    .monthly-total .label { color: var(--gray); font-size: .9rem; }
+    .breakdown { display: flex; flex-direction: column; gap: .5rem; }
+    .breakdown-row { display: flex; justify-content: space-between; padding: .5rem 0; border-bottom: 1px solid #e5e7eb; font-size: .95rem; }
+    .breakdown-row:last-child { border-bottom: none; font-weight: 700; color: var(--navy); }
+    .breakdown-row .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: .5rem; }
+    .dot-pi { background: var(--navy); }
+    .dot-tax { background: #f59e0b; }
+    .dot-ins { background: #10b981; }
+    .dot-pmi { background: #ef4444; }
+    .total-cost { text-align: center; margin-top: 1.25rem; padding-top: 1rem; border-top: 2px solid var(--blue-light); }
+    .total-cost .label { font-size: .85rem; color: var(--gray); }
+    .total-cost .amount { font-size: 1.25rem; font-weight: 700; color: var(--navy); }
+
+    /* Amortization */
+    .amort-toggle {
+      display: block; margin: 2rem auto 0; background: none; border: 2px solid var(--blue);
+      color: var(--blue); padding: .6rem 1.5rem; border-radius: var(--radius);
+      font-weight: 600; cursor: pointer; font-size: .9rem; transition: .2s;
+    }
+    .amort-toggle:hover { background: var(--blue); color: var(--white); }
+    .amort-container { max-width: 950px; margin: 1.5rem auto 0; display: none; }
+    .amort-container.visible { display: block; }
+    .amort-chart { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.5rem; margin-bottom: 1.25rem; }
+    .amort-chart canvas { width: 100%; height: 280px; }
+    .chart-legend { display: flex; justify-content: center; gap: 1.5rem; margin-top: .75rem; font-size: .8rem; color: var(--gray-dark); }
+    .chart-legend span { display: inline-flex; align-items: center; gap: .35rem; }
+    .chart-legend .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .export-btns { display: flex; justify-content: center; gap: .75rem; margin-bottom: 1.25rem; }
+    .export-btn {
+      background: var(--white); border: 1px solid #d1d5db; color: var(--navy); padding: .5rem 1.25rem;
+      border-radius: 6px; font-size: .8rem; font-weight: 600; cursor: pointer; transition: .2s;
+      display: inline-flex; align-items: center; gap: .4rem;
+    }
+    .export-btn:hover { background: var(--blue-light); border-color: var(--blue); }
+    .amort-table-wrap { max-height: 400px; overflow-y: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .amort-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+    .amort-table th {
+      position: sticky; top: 0; background: var(--navy); color: var(--white);
+      padding: .6rem .75rem; text-align: right; font-weight: 600;
+    }
+    .amort-table th:first-child { text-align: center; }
+    .amort-table td { padding: .5rem .75rem; text-align: right; border-bottom: 1px solid #e5e7eb; }
+    .amort-table td:first-child { text-align: center; }
+    .amort-table tr:nth-child(even) { background: var(--gray-light); }
+
+    /* ---- CONTACT ---- */
+    .section-contact {
+      background: linear-gradient(135deg, rgba(245,247,250,.92) 0%, rgba(232,240,248,.88) 100%),
+        url('https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+    .contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .contact-card {
+      text-align: center; padding: 2rem 1.5rem; background: var(--white);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .contact-card .icon { font-size: 2rem; margin-bottom: .75rem; }
+    .contact-card h3 { color: var(--navy); margin-bottom: .5rem; font-size: 1rem; }
+    .contact-card a { color: var(--blue); text-decoration: none; font-weight: 500; }
+    .contact-card a:hover { text-decoration: underline; }
+    .contact-card p { color: var(--gray-dark); font-size: .95rem; }
+
+    /* ---- FOOTER ---- */
+    .footer {
+      background: var(--navy); color: rgba(255,255,255,.7); text-align: center;
+      padding: 2.5rem 1.25rem; font-size: .85rem; line-height: 1.8;
+    }
+    .footer strong { color: var(--white); }
+
+    /* ---- MOBILE ---- */
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--white); flex-direction: column; padding: 1rem 1.5rem; box-shadow: var(--shadow-lg); gap: 0; }
+      .nav-links.open { display: flex; }
+      .nav-links li { padding: .75rem 0; border-bottom: 1px solid #e5e7eb; }
+      .nav-links li:last-child { border-bottom: none; }
+      .nav-toggle { display: block; }
+
+      .hero { padding: 7rem 1.25rem 3.5rem; }
+      .hero h1 { font-size: 1.75rem; }
+      .hero .subtitle { font-size: 1.05rem; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+
+      .section { padding: 3rem 1.25rem; }
+      .section-title { font-size: 1.4rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .testimonials { grid-template-columns: 1fr; }
+      .calc-wrapper { grid-template-columns: 1fr; }
+      .input-row { flex-direction: column; gap: 0; }
+      .contact-cards { grid-template-columns: 1fr; }
+      .amort-table { font-size: .75rem; }
+      .amort-table th, .amort-table td { padding: .4rem .5rem; }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .testimonials { grid-template-columns: 1fr 1fr; }
+      .about-grid { gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-icon"><svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Outer E (centered behind inner E, larger with white outline) -->
+          <path d="M3 3 H28 V7.5 H7.5 V12 H25 V17.5 H7.5 V22 H28 V26.5 H3 Z" fill="white" opacity="0.35" stroke="white" stroke-width="0.75" stroke-opacity="0.7"/>
+          <!-- Inner E (centered) -->
+          <path d="M7 7 H24 V10.5 H11.5 V13 H21 V16.5 H11.5 V19 H24 V22.5 H7 Z" fill="white"/>
+        </svg></span>
+        <span class="logo-text">
+          <span class="logo-name">Erich Edwards</span>
+          <span class="logo-sub">Mortgage Broker</span>
+        </span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#guide">Mortgage Guide</a></li>
+        <li><a href="#calculator">Calculator</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <h1>Erich Edwards</h1>
+    <p class="subtitle">Branch Manager &amp; Mortgage Broker</p>
+    <p class="tagline">Specializing in finding mortgage solutions for challenging circumstances — non-traditional income, credit challenges, self-employed borrowers, and more.</p>
+    <p class="nmls">NMLS# 264153</p>
+    <div class="hero-buttons">
+      <a href="tel:4173536823" class="btn btn-white">&#9742; Call 417-353-6823</a>
+      <a href="mailto:info@erichedwards.com" class="btn btn-outline">&#9993; Email Erich</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section section-alt" id="about">
+    <div class="container">
+      <h2 class="section-title">About Erich</h2>
+      <p class="section-subtitle">Experienced mortgage professional dedicated to getting you to the closing table.</p>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Erich Edwards brings extensive experience in mortgage banking and loan origination for both purchase and refinance transactions. His commitment to excellent customer service, competitive pricing, and professional guidance has earned him a reputation as one of the most trusted mortgage brokers in the Branson, Missouri area.</p>
+          <p>Erich specializes in working with borrowers who face challenging circumstances — whether it's non-traditional income documentation, credit challenges, self-employment, or other unique situations that require creative mortgage solutions. He believes everyone deserves a fair shot at homeownership.</p>
+          <p>Based in Branson, MO, Erich works closely with each client to understand their goals and find the right loan program to fit their needs. From first-time homebuyers to seasoned investors, he provides personalized service every step of the way.</p>
+        </div>
+        <div class="about-highlights">
+          <div class="highlight-card">
+            <div class="rating"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.96 / 5</div>
+            <span>Based on 753+ verified reviews</span>
+          </div>
+          <div class="highlight-card">
+            <strong>Specialties</strong>
+            <span>Non-traditional income, credit challenges, self-employed borrowers, purchase &amp; refinance</span>
+          </div>
+          <div class="highlight-card">
+            <strong>Office Location</strong>
+            <span>500 W. Main Street, Suite 205A<br>Branson, MO 65616</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials -->
+      <div class="testimonials">
+        <div class="testimonial">
+          <p>"He is the greatest and would not want to work with anyone else!"</p>
+          <cite>— Brandy T., Seymour, MO</cite>
+        </div>
+        <div class="testimonial">
+          <p>"He went above and beyond to get the deal to the closing table on time."</p>
+          <cite>— Amber M., Long Lane, MO</cite>
+        </div>
+        <div class="testimonial">
+          <p>"Erich is top notch... great experience."</p>
+          <cite>— Jon H., Ozark, MO</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDE -->
+  <section class="section section-blue" id="guide">
+    <div class="container">
+      <h2 class="section-title">Erich's Guide to the Mortgage Process</h2>
+      <p class="section-subtitle">From first conversation to closing day — here's what to expect.</p>
+      <div class="accordion" id="accordion">
+
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span><span class="step-num">1</span> Pre-Qualification &amp; Consultation</span>
+            <span class="chevron">&#9660;</span>
+          </button>
+          <div class="accordion-body">
+            <p>Your mortgage journey begins with a conversation. Erich will review your financial situation — income, debts, credit, and goals — to determine how much home you can afford and which loan programs best fit your needs. This step is free, involves no commitment, and gives you a clear picture of your buying power before you start shopping.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span><span class="step-num">2</span> Document Gathering</span>
+            <span class="chevron">&#9660;</span>
+          </button>
+          <div class="accordion-body">
+            <p>Once you're ready to move forward, you'll gather key financial documents: recent pay stubs, W-2s or tax returns, bank statements, and identification. Erich will provide a clear checklist tailored to your situation. Having these ready early helps speed up the entire process.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span><span class="step-num">3</span> Loan Application</span>
+            <span class="chevron">&#9660;</span>
+          </button>
+          <div class="accordion-body">
+            <p>With your documents in hand, Erich will help you complete a formal loan application. He'll shop your loan across multiple lenders to find the best rate and terms for your situation. You'll receive a Loan Estimate outlining the projected interest rate, monthly payment, and closing costs.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span><span class="step-num">4</span> Processing &amp; Underwriting</span>
+            <span class="chevron">&#9660;</span>
+          </button>
+          <div class="accordion-body">
+            <p>Your loan file goes to processing, where all documentation is verified and organized. It then moves to underwriting, where the lender evaluates your creditworthiness and the property's value. Erich stays in close contact throughout, quickly addressing any questions or conditions that arise.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span><span class="step-num">5</span> Appraisal &amp; Title</span>
+            <span class="chevron">&#9660;</span>
+          </button>
+          <div class="accordion-body">
+            <p>An independent appraiser evaluates the property to confirm its market value meets the loan amount. Simultaneously, a title company performs a title search to ensure the property has a clear ownership history and no outstanding liens. Both are essential steps to protect you and the lender.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span><span class="step-num">6</span> Conditional Approval</span>
+            <span class="chevron">&#9660;</span>
+          </button>
+          <div class="accordion-body">
+            <p>The underwriter issues a conditional approval — meaning your loan is approved pending a few final items. These might include updated bank statements, a letter of explanation, or verification of employment. Erich will guide you through satisfying each condition quickly and efficiently.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span><span class="step-num">7</span> Clear to Close</span>
+            <span class="chevron">&#9660;</span>
+          </button>
+          <div class="accordion-body">
+            <p>Once all conditions are met, you receive "Clear to Close" — the green light from the lender. You'll review and sign the Closing Disclosure, which details your final loan terms, monthly payment, and closing costs. This document is provided at least three business days before closing.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span><span class="step-num">8</span> Closing Day</span>
+            <span class="chevron">&#9660;</span>
+          </button>
+          <div class="accordion-body">
+            <p>The finish line. You'll meet at the title company to sign your final loan documents, provide your funds for closing, and receive the keys to your new home. Erich ensures everything goes smoothly and is available to answer any last-minute questions. Congratulations — you're a homeowner!</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="section" id="calculator">
+    <div class="container">
+      <h2 class="section-title">Loan Calculator</h2>
+      <p class="section-subtitle">Estimate your monthly mortgage payment and see a full amortization schedule.</p>
+      <div class="calc-wrapper">
+        <div class="calc-inputs">
+          <label for="homePrice">Home Price</label>
+          <input type="text" id="homePrice" value="300,000" inputmode="decimal">
+
+          <div class="input-row">
+            <div>
+              <label for="downPayment">Down Payment ($)</label>
+              <input type="text" id="downPayment" value="60,000" inputmode="decimal">
+            </div>
+            <div>
+              <label for="downPaymentPct">Down Payment (%)</label>
+              <input type="text" id="downPaymentPct" value="20" inputmode="decimal">
+            </div>
+          </div>
+
+          <label for="interestRate">Interest Rate (%)</label>
+          <div class="rate-stepper">
+            <input type="text" id="interestRate" value="6.250" inputmode="decimal">
+            <div class="rate-btns">
+              <button type="button" class="rate-btn" id="rateUp" aria-label="Increase rate">&#9650;</button>
+              <button type="button" class="rate-btn" id="rateDown" aria-label="Decrease rate">&#9660;</button>
+            </div>
+          </div>
+
+          <label for="loanTerm">Loan Term</label>
+          <select id="loanTerm">
+            <option value="30" selected>30 Years</option>
+            <option value="20">20 Years</option>
+            <option value="15">15 Years</option>
+          </select>
+
+          <div class="tax-row">
+            <div>
+              <label for="propertyTax">Property Tax (annual)</label>
+              <input type="text" id="propertyTax" value="3,060" inputmode="decimal">
+            </div>
+            <div>
+              <label for="taxArea" style="white-space:nowrap;">Area Rate</label>
+              <select id="taxArea">
+                <option value="">Custom</option>
+                <option value="0.99">Branson (0.99%)</option>
+                <option value="1.02" selected>Springfield (1.02%)</option>
+                <option value="1.06">Republic (1.06%)</option>
+                <option value="1.11">Battlefield (1.11%)</option>
+                <option value="1.18">Nixa (1.18%)</option>
+                <option value="1.18">Willard (1.18%)</option>
+                <option value="1.19">Ozark (1.19%)</option>
+                <option value="1.23">Rogersville (1.23%)</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="homeInsurance">Homeowner's Insurance (annual)</label>
+          <input type="text" id="homeInsurance" value="1,500" inputmode="decimal">
+
+          <div class="pmi-toggle">
+            <input type="checkbox" id="pmiToggle">
+            <label for="pmiToggle" style="margin:0;font-size:.9rem;">Include PMI (0.5% of loan/year)</label>
+          </div>
+          <p style="font-size:.75rem;color:var(--gray);margin-top:.35rem;line-height:1.5;">PMI is typically required on Conventional, FHA, and USDA loans with less than 20% down. VA loans do not require PMI.</p>
+        </div>
+
+        <div class="calc-results">
+          <div class="monthly-total">
+            <div class="label">Estimated Monthly Payment</div>
+            <div class="amount" id="monthlyTotal">$0</div>
+          </div>
+          <div class="breakdown">
+            <div class="breakdown-row"><span><span class="dot dot-pi"></span>Principal &amp; Interest</span><span id="piAmount">$0</span></div>
+            <div class="breakdown-row"><span><span class="dot dot-tax"></span>Property Tax</span><span id="taxAmount">$0</span></div>
+            <div class="breakdown-row"><span><span class="dot dot-ins"></span>Insurance</span><span id="insAmount">$0</span></div>
+            <div class="breakdown-row" id="pmiRow" style="display:none"><span><span class="dot dot-pmi"></span>PMI</span><span id="pmiAmount">$0</span></div>
+            <div class="breakdown-row"><span>Total Monthly</span><span id="totalMonthly">$0</span></div>
+          </div>
+          <div class="total-cost">
+            <div class="label">Total Cost Over Life of Loan</div>
+            <div class="amount" id="totalCost">$0</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="amort-toggle" id="amortToggle">Show Amortization Schedule</button>
+      <div class="amort-container" id="amortContainer">
+        <div class="amort-chart">
+          <canvas id="amortChart" height="280"></canvas>
+          <div class="chart-legend">
+            <span><span class="swatch" style="background:rgba(26,58,92,0.7)"></span> Principal</span>
+            <span><span class="swatch" style="background:rgba(45,109,168,0.5)"></span> Interest</span>
+            <span><span class="swatch" style="background:#9ca3af"></span> Remaining Balance</span>
+          </div>
+        </div>
+        <div class="export-btns">
+          <button class="export-btn" id="exportCSV">&#8615; Export CSV</button>
+          <button class="export-btn" id="exportXLS">&#8615; Export XLS</button>
+        </div>
+        <div class="amort-table-wrap">
+          <table class="amort-table">
+            <thead><tr><th>Month</th><th>Payment</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead>
+            <tbody id="amortBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section section-contact" id="contact">
+    <div class="container">
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-subtitle">Ready to start your mortgage journey? Reach out today.</p>
+      <div class="contact-cards">
+        <div class="contact-card">
+          <div class="icon">&#9742;</div>
+          <h3>Phone</h3>
+          <a href="tel:4173536823">417-353-6823</a>
+        </div>
+        <div class="contact-card">
+          <div class="icon">&#9993;</div>
+          <h3>Email</h3>
+          <a href="mailto:info@erichedwards.com">info@erichedwards.com</a>
+        </div>
+        <div class="contact-card">
+          <div class="icon">&#9873;</div>
+          <h3>Office</h3>
+          <p>500 W. Main Street, Suite 205A<br>Branson, MO 65616</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Equal Housing Lender</strong></p>
+      <p>NMLS# 264153</p>
+      <p>&copy; 2025 Erich Edwards. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ---- NAV TOGGLE ---- */
+    document.getElementById('navToggle').addEventListener('click', function () {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+    document.querySelectorAll('.nav-links a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+
+    /* ---- ACCORDION ---- */
+    document.querySelectorAll('.accordion-header').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var item = this.parentElement;
+        var wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.accordion-item').forEach(function (i) { i.classList.remove('open'); });
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    /* ---- CALCULATOR ---- */
+    var fmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2 });
+
+    function parseNum(str) {
+      return parseFloat(String(str).replace(/[^0-9.\-]/g, '')) || 0;
+    }
+
+    function formatInput(el) {
+      var v = parseNum(el.value);
+      if (el.id === 'interestRate' || el.id === 'downPaymentPct') return;
+      if (!isNaN(v) && v > 0) el.value = Math.round(v).toLocaleString('en-US');
+    }
+
+    function syncDown(source) {
+      var price = parseNum(document.getElementById('homePrice').value);
+      if (source === 'dollar') {
+        var dp = parseNum(document.getElementById('downPayment').value);
+        if (price > 0) document.getElementById('downPaymentPct').value = ((dp / price) * 100).toFixed(1);
+      } else {
+        var pct = parseNum(document.getElementById('downPaymentPct').value);
+        var dpVal = Math.round(price * pct / 100);
+        document.getElementById('downPayment').value = dpVal.toLocaleString('en-US');
+      }
+    }
+
+    function autoPMI() {
+      var price = parseNum(document.getElementById('homePrice').value);
+      var down = parseNum(document.getElementById('downPayment').value);
+      document.getElementById('pmiToggle').checked = price > 0 && down < price * 0.2;
+    }
+    document.getElementById('downPayment').addEventListener('input', function () { syncDown('dollar'); autoPMI(); calculate(); });
+    document.getElementById('downPaymentPct').addEventListener('input', function () { syncDown('percent'); autoPMI(); calculate(); });
+
+    /* Interest rate stepper (1/8 point = 0.125) */
+    function stepRate(dir) {
+      var el = document.getElementById('interestRate');
+      var val = parseFloat(el.value) || 6.25;
+      val = Math.round(val * 1000) + dir * 125;
+      val = val / 1000;
+      if (val < 2.5) val = 2.5;
+      if (val > 8.5) val = 8.5;
+      el.value = val.toFixed(3);
+      calculate();
+    }
+    document.getElementById('rateUp').addEventListener('click', function () { stepRate(1); });
+    document.getElementById('rateDown').addEventListener('click', function () { stepRate(-1); });
+
+    /* Tax area selector */
+    document.getElementById('taxArea').addEventListener('change', function () {
+      var rate = parseFloat(this.value);
+      if (!rate) return;
+      var price = parseNum(document.getElementById('homePrice').value);
+      var annualTax = Math.round(price * rate / 100);
+      document.getElementById('propertyTax').value = annualTax.toLocaleString('en-US');
+      calculate();
+    });
+    document.getElementById('propertyTax').addEventListener('input', function () {
+      document.getElementById('taxArea').value = '';
+    });
+    /* Recalc tax when home price changes and an area is selected */
+    document.getElementById('homePrice').addEventListener('input', function () {
+      var sel = document.getElementById('taxArea');
+      var rate = parseFloat(sel.value);
+      if (rate) {
+        var price = parseNum(this.value);
+        var annualTax = Math.round(price * rate / 100);
+        document.getElementById('propertyTax').value = annualTax.toLocaleString('en-US');
+      }
+      autoPMI();
+    });
+
+    var calcInputs = ['homePrice', 'interestRate', 'loanTerm', 'propertyTax', 'homeInsurance', 'pmiToggle'];
+    calcInputs.forEach(function (id) {
+      var el = document.getElementById(id);
+      el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', calculate);
+    });
+
+    document.querySelectorAll('.calc-inputs input[type="text"]').forEach(function (el) {
+      el.addEventListener('blur', function () { formatInput(this); });
+    });
+
+    function calculate() {
+      var price = parseNum(document.getElementById('homePrice').value);
+      var down = parseNum(document.getElementById('downPayment').value);
+      var rate = parseNum(document.getElementById('interestRate').value) / 100;
+      var years = parseInt(document.getElementById('loanTerm').value);
+      var taxAnnual = parseNum(document.getElementById('propertyTax').value);
+      var insAnnual = parseNum(document.getElementById('homeInsurance').value);
+      var includePMI = document.getElementById('pmiToggle').checked;
+
+      var loan = price - down;
+      if (loan <= 0 || rate <= 0 || years <= 0) return;
+
+      var monthlyRate = rate / 12;
+      var n = years * 12;
+      var pi = loan * (monthlyRate * Math.pow(1 + monthlyRate, n)) / (Math.pow(1 + monthlyRate, n) - 1);
+      var tax = taxAnnual / 12;
+      var ins = insAnnual / 12;
+      var pmi = includePMI ? (loan * 0.005) / 12 : 0;
+      var total = pi + tax + ins + pmi;
+
+      document.getElementById('piAmount').textContent = fmt.format(pi);
+      document.getElementById('taxAmount').textContent = fmt.format(tax);
+      document.getElementById('insAmount').textContent = fmt.format(ins);
+      document.getElementById('pmiAmount').textContent = fmt.format(pmi);
+      document.getElementById('pmiRow').style.display = includePMI ? 'flex' : 'none';
+      document.getElementById('monthlyTotal').textContent = fmt.format(total);
+      document.getElementById('totalMonthly').textContent = fmt.format(total);
+
+      var totalCost = (pi * n) + (tax * n) + (ins * n) + (pmi * n);
+      document.getElementById('totalCost').textContent = fmt.format(totalCost);
+
+      buildAmortization(loan, monthlyRate, n, pi);
+    }
+
+    var amortData = [];
+
+    function buildAmortization(loan, monthlyRate, n, pi) {
+      var tbody = document.getElementById('amortBody');
+      var rows = '';
+      var balance = loan;
+      amortData = [];
+      for (var m = 1; m <= n; m++) {
+        var interest = balance * monthlyRate;
+        var principal = pi - interest;
+        balance -= principal;
+        if (balance < 0) balance = 0;
+        amortData.push({ month: m, payment: pi, principal: principal, interest: interest, balance: balance });
+        rows += '<tr><td>' + m + '</td><td>' + fmt.format(pi) + '</td><td>' + fmt.format(principal) + '</td><td>' + fmt.format(interest) + '</td><td>' + fmt.format(balance) + '</td></tr>';
+      }
+      tbody.innerHTML = rows;
+      drawChart(loan);
+    }
+
+    /* ---- AMORTIZATION CHART ---- */
+    function drawChart(loanAmount) {
+      var canvas = document.getElementById('amortChart');
+      var ctx = canvas.getContext('2d');
+      var dpr = window.devicePixelRatio || 1;
+      var rect = canvas.parentElement.getBoundingClientRect();
+      var w = rect.width - 32;
+      var h = 280;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      var n = amortData.length;
+      if (n === 0) return;
+
+      var pad = { top: 20, right: 20, bottom: 35, left: 65 };
+      var cw = w - pad.left - pad.right;
+      var ch = h - pad.top - pad.bottom;
+      var maxVal = loanAmount;
+
+      /* Grid lines */
+      ctx.strokeStyle = '#e5e7eb';
+      ctx.lineWidth = 1;
+      ctx.font = '11px -apple-system, sans-serif';
+      ctx.fillStyle = '#6b7280';
+      ctx.textAlign = 'right';
+      for (var g = 0; g <= 4; g++) {
+        var gy = pad.top + ch - (g / 4) * ch;
+        ctx.beginPath(); ctx.moveTo(pad.left, gy); ctx.lineTo(w - pad.right, gy); ctx.stroke();
+        var label = '$' + Math.round(maxVal * g / 4 / 1000) + 'k';
+        ctx.fillText(label, pad.left - 8, gy + 4);
+      }
+
+      /* X-axis labels */
+      ctx.textAlign = 'center';
+      var step = n <= 180 ? 24 : 60;
+      for (var x = 0; x <= n; x += step) {
+        var xp = pad.left + (x / n) * cw;
+        ctx.fillText('Yr ' + Math.round(x / 12), xp, h - 8);
+      }
+
+      /* Stacked area: balance (gray), interest (blue), principal (navy) */
+      var cumPrincipal = [], cumInterest = [], balances = [];
+      var cp = 0, ci = 0;
+      for (var i = 0; i < n; i++) {
+        cp += amortData[i].principal;
+        ci += amortData[i].interest;
+        cumPrincipal.push(cp);
+        cumInterest.push(ci);
+        balances.push(amortData[i].balance);
+      }
+
+      function yPos(val) { return pad.top + ch - (val / maxVal) * ch; }
+      function xPos(i) { return pad.left + (i / (n - 1)) * cw; }
+
+      /* Balance area (light gray) */
+      ctx.beginPath();
+      ctx.moveTo(xPos(0), yPos(loanAmount));
+      for (var i = 0; i < n; i++) {
+        ctx.lineTo(xPos(i), yPos(balances[i]));
+      }
+      ctx.lineTo(xPos(n - 1), yPos(0));
+      ctx.lineTo(xPos(0), yPos(0));
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(229,231,235,0.5)';
+      ctx.fill();
+
+      /* Cumulative principal (navy) */
+      ctx.beginPath();
+      ctx.moveTo(xPos(0), yPos(0));
+      for (var i = 0; i < n; i++) {
+        ctx.lineTo(xPos(i), yPos(cumPrincipal[i]));
+      }
+      ctx.lineTo(xPos(n - 1), yPos(0));
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(26,58,92,0.7)';
+      ctx.fill();
+
+      /* Cumulative interest (blue) stacked on top of principal */
+      ctx.beginPath();
+      ctx.moveTo(xPos(0), yPos(cumPrincipal[0]));
+      for (var i = 0; i < n; i++) {
+        ctx.lineTo(xPos(i), yPos(cumPrincipal[i] + cumInterest[i]));
+      }
+      for (var i = n - 1; i >= 0; i--) {
+        ctx.lineTo(xPos(i), yPos(cumPrincipal[i]));
+      }
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(45,109,168,0.5)';
+      ctx.fill();
+
+      /* Balance line */
+      ctx.beginPath();
+      ctx.moveTo(xPos(0), yPos(loanAmount));
+      for (var i = 0; i < n; i++) {
+        ctx.lineTo(xPos(i), yPos(balances[i]));
+      }
+      ctx.strokeStyle = '#9ca3af';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    window.addEventListener('resize', function () {
+      if (amortData.length > 0) {
+        var loan = parseNum(document.getElementById('homePrice').value) - parseNum(document.getElementById('downPayment').value);
+        drawChart(loan);
+      }
+    });
+
+    /* ---- EXPORT ---- */
+    function exportCSV() {
+      if (amortData.length === 0) return;
+      var csv = 'Month,Payment,Principal,Interest,Balance\n';
+      amortData.forEach(function (r) {
+        csv += r.month + ',' + r.payment.toFixed(2) + ',' + r.principal.toFixed(2) + ',' + r.interest.toFixed(2) + ',' + r.balance.toFixed(2) + '\n';
+      });
+      downloadFile(csv, 'amortization-schedule.csv', 'text/csv');
+    }
+
+    function exportXLS() {
+      if (amortData.length === 0) return;
+      var xml = '<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?>';
+      xml += '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">';
+      xml += '<Worksheet ss:Name="Amortization"><Table>';
+      xml += '<Row><Cell><Data ss:Type="String">Month</Data></Cell><Cell><Data ss:Type="String">Payment</Data></Cell><Cell><Data ss:Type="String">Principal</Data></Cell><Cell><Data ss:Type="String">Interest</Data></Cell><Cell><Data ss:Type="String">Balance</Data></Cell></Row>';
+      amortData.forEach(function (r) {
+        xml += '<Row>';
+        xml += '<Cell><Data ss:Type="Number">' + r.month + '</Data></Cell>';
+        xml += '<Cell><Data ss:Type="Number">' + r.payment.toFixed(2) + '</Data></Cell>';
+        xml += '<Cell><Data ss:Type="Number">' + r.principal.toFixed(2) + '</Data></Cell>';
+        xml += '<Cell><Data ss:Type="Number">' + r.interest.toFixed(2) + '</Data></Cell>';
+        xml += '<Cell><Data ss:Type="Number">' + r.balance.toFixed(2) + '</Data></Cell>';
+        xml += '</Row>';
+      });
+      xml += '</Table></Worksheet></Workbook>';
+      downloadFile(xml, 'amortization-schedule.xls', 'application/vnd.ms-excel');
+    }
+
+    function downloadFile(content, filename, mimeType) {
+      var blob = new Blob([content], { type: mimeType });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+    }
+
+    document.getElementById('exportCSV').addEventListener('click', exportCSV);
+    document.getElementById('exportXLS').addEventListener('click', exportXLS);
+
+    document.getElementById('amortToggle').addEventListener('click', function () {
+      var c = document.getElementById('amortContainer');
+      var visible = c.classList.toggle('visible');
+      this.textContent = visible ? 'Hide Amortization Schedule' : 'Show Amortization Schedule';
+      if (visible && amortData.length > 0) {
+        var loan = parseNum(document.getElementById('homePrice').value) - parseNum(document.getElementById('downPayment').value);
+        drawChart(loan);
+      }
+    });
+
+    /* Initial calc */
+    calculate();
+  </script>
+</body>
+</html>
