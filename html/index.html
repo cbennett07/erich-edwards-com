@@ -552,15 +552,20 @@
             </div>
           </div>
 
-          <label for="homeInsurance">Homeowner's Insurance</label>
-          <input type="text" id="homeInsurance" value="1,500" inputmode="decimal">
-          <span style="font-size:.75rem;font-style:italic;color:var(--gray);display:block;margin-top:.2rem;">(annual, estimated at 0.5% of home price)</span>
-
-          <div class="pmi-toggle">
-            <input type="checkbox" id="pmiToggle">
-            <label for="pmiToggle" style="margin:0;font-size:.9rem;">Include PMI (0.5% of loan/year)</label>
+          <div class="input-row" style="align-items:flex-start;">
+            <div>
+              <label for="homeInsurance">Home Insurance</label>
+              <input type="text" id="homeInsurance" value="1,500" inputmode="decimal">
+              <span style="font-size:.75rem;font-style:italic;color:var(--gray);display:block;margin-top:.2rem;">(annual)</span>
+            </div>
+            <div>
+              <span style="font-size:.85rem;font-weight:600;color:var(--navy);display:block;margin-bottom:.25rem;">Private Mortgage Ins. (PMI)</span>
+              <label for="pmiToggle" style="display:flex;align-items:flex-start;gap:.4rem;cursor:pointer;font-size:.7rem;font-style:italic;color:var(--gray);line-height:1.4;">
+                <input type="checkbox" id="pmiToggle" style="width:16px;height:16px;accent-color:var(--blue);margin:0;flex-shrink:0;">
+                Auto-enabled for &lt;20% down. Uncheck for VA loans.
+              </label>
+            </div>
           </div>
-          <p style="font-size:.75rem;color:var(--gray);margin-top:.35rem;line-height:1.5;">PMI is typically required on Conventional, FHA, and USDA loans with less than 20% down. VA loans do not require PMI.</p>
         </div>
 
         <div class="calc-results">
