@@ -194,7 +194,10 @@
     .tax-row select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(45,109,168,.15); }
     .pmi-toggle { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; }
     .pmi-toggle input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--blue); }
-    .calc-results { display: flex; flex-direction: column; justify-content: flex-start; border: 1px solid var(--navy); border-radius: var(--radius); padding: 1.5rem; }
+    .calc-results { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; border: 1px solid var(--navy); border-radius: var(--radius); padding: 1.5rem; }
+    .donut-wrap { align-self: center; }
+    .donut-wrap { position: relative; width: 280px; height: 280px; margin-bottom: 1rem; }
+    .donut-wrap canvas { width: 280px; height: 280px; }
     .monthly-total { text-align: center; margin-bottom: .75rem; }
     .monthly-total .amount { font-size: 2.25rem; font-weight: 800; color: var(--navy); }
     .monthly-total .label { color: var(--gray); font-size: .85rem; }
@@ -560,9 +563,8 @@
         </div>
 
         <div class="calc-results">
-          <div class="monthly-total">
-            <div class="label">Estimated Monthly Payment</div>
-            <div class="amount" id="monthlyTotal">$0</div>
+          <div class="donut-wrap">
+            <canvas id="donutChart" width="240" height="240"></canvas>
           </div>
           <div class="breakdown">
             <div class="breakdown-row"><span><span class="dot dot-pi"></span>Principal &amp; Interest</span><span id="piAmount">$0</span></div>
@@ -742,6 +744,89 @@
       el.addEventListener('blur', function () { formatInput(this); });
     });
 
+    function drawDonut(principal, interest, tax, ins, pmi, total) {
+      var canvas = document.getElementById('donutChart');
+      var dpr = window.devicePixelRatio || 1;
+      var size = 280;
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+      canvas.style.width = size + 'px';
+      canvas.style.height = size + 'px';
+      var ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, size, size);
+
+      var cx = size / 2, cy = size / 2, r = 90, lineW = 30;
+      var slices = [
+        { val: principal, color: '#1a3a5c', label: 'Principal' },
+        { val: interest, color: '#1a3a5c', label: 'Interest' },
+        { val: tax, color: '#f59e0b', label: 'Taxes' },
+        { val: ins, color: '#10b981', label: 'Home Ins' }
+      ];
+      if (pmi > 0) slices.push({ val: pmi, color: '#ef4444', label: 'PMI' });
+
+      /* Small gap between slices */
+      var gap = 0.03;
+      var startAngle = -Math.PI / 2;
+      var sliceAngles = [];
+
+      /* Draw arcs */
+      slices.forEach(function (s) {
+        var sweep = (s.val / total) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, startAngle + gap / 2, startAngle + sweep - gap / 2);
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = lineW;
+        ctx.lineCap = 'butt';
+        ctx.stroke();
+        sliceAngles.push({ start: startAngle, sweep: sweep, color: s.color, label: s.label, val: s.val });
+        startAngle += sweep;
+      });
+
+      /* Center text */
+      ctx.fillStyle = '#1a3a5c';
+      ctx.textAlign = 'center';
+      ctx.font = '800 26px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText('$' + Math.round(total).toLocaleString('en-US'), cx, cy - 2);
+      ctx.font = '500 12px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillStyle = '#6b7280';
+      ctx.fillText('Monthly', cx, cy + 16);
+
+      /* Labels — placed at midpoint of each arc, on the outer edge */
+      sliceAngles.forEach(function (s) {
+        var midAngle = s.start + s.sweep / 2;
+        var labelR = r + lineW / 2 + 24;
+        var lx = cx + Math.cos(midAngle) * labelR;
+        var ly = cy + Math.sin(midAngle) * labelR;
+
+        var valText = '$' + Math.round(s.val);
+        ctx.font = '700 11px -apple-system, BlinkMacSystemFont, sans-serif';
+        var tw = ctx.measureText(valText).width;
+        ctx.font = '500 9px -apple-system, BlinkMacSystemFont, sans-serif';
+        var lw = ctx.measureText(s.label).width;
+        var pillW = Math.max(tw, lw) + 14;
+        var pillH = 30;
+
+        /* Clamp labels inside canvas */
+        lx = Math.max(pillW / 2 + 2, Math.min(size - pillW / 2 - 2, lx));
+        ly = Math.max(pillH / 2 + 2, Math.min(size - pillH / 2 - 2, ly));
+
+        ctx.fillStyle = s.color;
+        ctx.globalAlpha = 0.9;
+        ctx.beginPath();
+        ctx.roundRect(lx - pillW / 2, ly - pillH / 2, pillW, pillH, 5);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.font = '700 11px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText(valText, lx, ly - 2);
+        ctx.font = '500 9px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText(s.label, lx, ly + 10);
+      });
+    }
+
     function calculate() {
       var price = parseNum(document.getElementById('homePrice').value);
       var down = parseNum(document.getElementById('downPayment').value);
@@ -762,17 +847,20 @@
       var pmi = includePMI ? (loan * 0.005) / 12 : 0;
       var total = pi + tax + ins + pmi;
 
+      var monthInterest = loan * monthlyRate;
+      var monthPrincipal = pi - monthInterest;
+
       document.getElementById('piAmount').textContent = fmt.format(pi);
       document.getElementById('taxAmount').textContent = fmt.format(tax);
       document.getElementById('insAmount').textContent = fmt.format(ins);
       document.getElementById('pmiAmount').textContent = fmt.format(pmi);
       document.getElementById('pmiRow').style.display = includePMI ? 'flex' : 'none';
-      document.getElementById('monthlyTotal').textContent = fmt.format(total);
       document.getElementById('totalMonthly').textContent = fmt.format(total);
 
       var totalCost = (pi * n) + (tax * n) + (ins * n) + (pmi * n);
       document.getElementById('totalCost').textContent = fmt.format(totalCost);
 
+      drawDonut(monthPrincipal, monthInterest, tax, ins, pmi, total);
       buildAmortization(loan, monthlyRate, n, pi);
     }
 
