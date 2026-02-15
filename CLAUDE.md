@@ -79,6 +79,13 @@ Static website for Erich Edwards, mortgage broker in Branson, MO. Single-page si
 - Email icons use inline SVGs (not Unicode) for cross-platform consistency
 - Breakpoint: 768px
 
+## Future: Multi-Page Breakout
+- Considering splitting `index.html` into separate pages: Home/About, Mortgage Guide, Calculator, Reviews, Contact
+- Goal: reduce single-file complexity, make site scalable for more content
+- Approach: plain HTML (no build tools), separate .html files with shared CSS/JS extracted to own files
+- Shared nav/footer duplicated across pages
+- Contact info: brief version in footer on every page + dedicated contact page
+
 ## Business Info
 - **Name**: Erich Edwards
 - **Title**: Branch Manager & Mortgage Broker
