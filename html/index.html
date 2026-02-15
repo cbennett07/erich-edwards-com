@@ -192,17 +192,17 @@
       font-weight: 600; cursor: pointer; font-size: .9rem; transition: .2s;
     }
     .reviews-toggle:hover { background: var(--blue); color: var(--white); }
-    .reviews-drawer { margin-top: 1.5rem; overflow: hidden; max-height: 0; opacity: 0; transition: max-height .4s ease, opacity .4s ease; border: 1px solid var(--navy); border-radius: var(--radius); }
-    .reviews-drawer.visible { max-height: 5000px; opacity: 1; }
-    .reviews-drawer .reviews-light,
-    .reviews-drawer .reviews-dark { margin-top: -470px; }
+    .reviews-drawer { margin-top: 1.5rem; overflow: hidden; border: 1px solid var(--navy); border-radius: var(--radius); position: absolute; left: -9999px; }
+    .reviews-drawer.visible { position: static; }
+    .reviews-drawer .reviews-light { margin-top: -450px; }
+    .reviews-drawer .reviews-dark { margin-top: -440px; }
     @media (max-width: 768px) {
-      .reviews-drawer .reviews-light,
-      .reviews-drawer .reviews-dark { margin-top: -540px; }
+      .reviews-drawer .reviews-light { margin-top: -510px; }
+      .reviews-drawer .reviews-dark { margin-top: -510px; }
     }
-    .reviews-dark { display: none; }
-    [data-theme="dark"] .reviews-light { display: none; }
-    [data-theme="dark"] .reviews-dark { display: block; }
+    .reviews-dark { position: absolute; left: -9999px; }
+    [data-theme="dark"] .reviews-light { position: absolute; left: -9999px; }
+    [data-theme="dark"] .reviews-dark { position: static; }
 
     /* ---- GUIDE / ACCORDION ---- */
     .accordion { max-width: 800px; margin: 0 auto; }
