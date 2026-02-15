@@ -162,7 +162,7 @@
     .calc-wrapper {
       display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
       background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-lg);
-      padding: 2rem; max-width: 950px; margin: 0 auto;
+      padding: 1.4rem; max-width: 950px; margin: 0 auto;
     }
     .calc-inputs label { display: block; font-weight: 600; font-size: .85rem; color: var(--navy); margin-bottom: .25rem; margin-top: .5rem; }
     .calc-inputs label:first-child { margin-top: 0; }
@@ -287,7 +287,7 @@
       .section-title { font-size: 1.4rem; }
       .about-grid { grid-template-columns: 1fr; gap: 2rem; }
       .testimonials { grid-template-columns: 1fr; }
-      .calc-wrapper { grid-template-columns: 1fr; padding: 1.25rem; }
+      .calc-wrapper { grid-template-columns: 1fr; padding: .875rem; }
       #calculator .section-subtitle { margin-bottom: 1.5rem; }
       .input-row { gap: .5rem; }
       .contact-cards { grid-template-columns: 1fr; }
@@ -504,7 +504,13 @@
             </div>
             <div>
               <label for="downPaymentPct">Down Payment (%)</label>
-              <input type="text" id="downPaymentPct" value="20" inputmode="decimal">
+              <div class="rate-stepper">
+                <input type="text" id="downPaymentPct" value="20" inputmode="decimal">
+                <div class="rate-btns">
+                  <button type="button" class="rate-btn" id="dpUp" aria-label="Increase down payment">&#9650;</button>
+                  <button type="button" class="rate-btn" id="dpDown" aria-label="Decrease down payment">&#9660;</button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -548,6 +554,9 @@
                 <option value="1.19">Ozark (1.19%)</option>
                 <option value="1.23">Rogersville (1.23%)</option>
               </select>
+              <div id="customRateWrap" style="display:none;margin-top:.25rem;">
+                <input type="text" id="customTaxRate" placeholder="e.g. 1.05" inputmode="decimal" style="width:100%;padding:.4rem .5rem;border:1px solid #d1d5db;border-radius:6px;font-size:.85rem;">
+              </div>
               <span style="font-size:.75rem;font-style:italic;color:var(--gray);display:block;margin-top:.2rem;">(estimated)</span>
             </div>
           </div>
@@ -559,10 +568,10 @@
               <span style="font-size:.75rem;font-style:italic;color:var(--gray);display:block;margin-top:.2rem;">(annual)</span>
             </div>
             <div>
-              <span style="font-size:.85rem;font-weight:600;color:var(--navy);display:block;margin-bottom:.25rem;">Private Mortgage Ins. (PMI)</span>
-              <label for="pmiToggle" style="display:flex;align-items:flex-start;gap:.4rem;cursor:pointer;font-size:.7rem;font-style:italic;color:var(--gray);line-height:1.4;">
-                <input type="checkbox" id="pmiToggle" style="width:16px;height:16px;accent-color:var(--blue);margin:0;flex-shrink:0;">
-                Auto-enabled for &lt;20% down. Uncheck for VA loans.
+              <span style="font-size:.85rem;font-weight:600;color:var(--navy);display:block;margin-bottom:.25rem;">PMI</span>
+              <label for="pmiToggle" style="display:flex;align-items:center;gap:.525rem;cursor:pointer;height:2.2rem;">
+                <input type="checkbox" id="pmiToggle" style="width:18px;height:18px;accent-color:var(--blue);margin:0;flex-shrink:0;">
+                <span style="font-size:.7rem;font-style:italic;color:var(--gray);line-height:1.4;">Check for &lt;20% down.<br>Uncheck for VA loans.</span>
               </label>
             </div>
           </div>
@@ -675,7 +684,7 @@
 
     function formatInput(el) {
       var v = parseNum(el.value);
-      if (el.id === 'interestRate' || el.id === 'downPaymentPct') return;
+      if (el.id === 'interestRate' || el.id === 'downPaymentPct' || el.id === 'customTaxRate') return;
       if (!isNaN(v) && v > 0) el.value = Math.round(v).toLocaleString('en-US');
     }
 
@@ -698,6 +707,22 @@
     }
     document.getElementById('downPayment').addEventListener('input', function () { syncDown('dollar'); autoPMI(); calculate(); });
     document.getElementById('downPaymentPct').addEventListener('input', function () { syncDown('percent'); autoPMI(); calculate(); });
+    function stepDP(dir) {
+      var el = document.getElementById('downPaymentPct');
+      var val = parseNum(el.value) + dir;
+      if (val < 0) val = 0;
+      if (val > 100) val = 100;
+      el.value = val.toFixed(1);
+      syncDown('percent');
+      autoPMI();
+      calculate();
+    }
+    document.getElementById('dpUp').addEventListener('click', function () { stepDP(1); });
+    document.getElementById('dpDown').addEventListener('click', function () { stepDP(-1); });
+    document.getElementById('downPaymentPct').addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowUp') { e.preventDefault(); stepDP(1); }
+      if (e.key === 'ArrowDown') { e.preventDefault(); stepDP(-1); }
+    });
 
     /* Interest rate stepper (1/8 point = 0.125) */
     function stepRate(dir) {
@@ -710,11 +735,22 @@
       el.value = val.toFixed(3);
       calculate();
     }
+    document.getElementById('interestRate').addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowUp') { e.preventDefault(); stepRate(1); }
+      if (e.key === 'ArrowDown') { e.preventDefault(); stepRate(-1); }
+    });
     document.getElementById('rateUp').addEventListener('click', function () { stepRate(1); });
     document.getElementById('rateDown').addEventListener('click', function () { stepRate(-1); });
 
     /* Tax area selector */
     document.getElementById('taxArea').addEventListener('change', function () {
+      var wrap = document.getElementById('customRateWrap');
+      if (this.value === '') {
+        wrap.style.display = 'block';
+        document.getElementById('customTaxRate').focus();
+        return;
+      }
+      wrap.style.display = 'none';
       var rate = parseFloat(this.value);
       if (!rate) return;
       var price = parseNum(document.getElementById('homePrice').value);
@@ -722,8 +758,21 @@
       document.getElementById('propertyTax').value = annualTax.toLocaleString('en-US');
       calculate();
     });
+    document.getElementById('customTaxRate').addEventListener('input', function () {
+      var rate = parseFloat(this.value);
+      if (!rate || rate <= 0) return;
+      var price = parseNum(document.getElementById('homePrice').value);
+      var annualTax = Math.round(price * rate / 100);
+      document.getElementById('propertyTax').value = annualTax.toLocaleString('en-US');
+      calculate();
+    });
+    document.getElementById('customTaxRate').addEventListener('blur', function () {
+      var rate = parseFloat(this.value);
+      if (!isNaN(rate) && rate > 0) this.value = rate.toFixed(2);
+    });
     document.getElementById('propertyTax').addEventListener('input', function () {
       document.getElementById('taxArea').value = '';
+      document.getElementById('customRateWrap').style.display = 'none';
     });
     /* Recalc down payment, tax, and insurance when home price changes */
     document.getElementById('homePrice').addEventListener('input', function () {
@@ -731,11 +780,14 @@
       syncDown('percent');
       var sel = document.getElementById('taxArea');
       var rate = parseFloat(sel.value);
+      if (!rate && sel.value === '') {
+        rate = parseFloat(document.getElementById('customTaxRate').value);
+      }
       if (rate) {
         var annualTax = Math.round(price * rate / 100);
         document.getElementById('propertyTax').value = annualTax.toLocaleString('en-US');
       }
-      var annualIns = Math.round(price * 0.005);
+      var annualIns = Math.round(price * 0.003);
       document.getElementById('homeInsurance').value = annualIns.toLocaleString('en-US');
       autoPMI();
     });
