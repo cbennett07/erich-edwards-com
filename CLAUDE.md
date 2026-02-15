@@ -1,7 +1,7 @@
 # Erich Edwards Mortgage Broker Website
 
 ## Project Overview
-Static website for Erich Edwards, mortgage broker in Branson, MO. Single-page site with calculator, testimonials, mortgage guide, and contact info.
+Static website for Erich Edwards, mortgage broker in Branson, MO. Single-page site with calculator, reviews widget, mortgage guide, and contact info. Supports dark mode.
 
 ## Architecture
 - **Hosting**: S3 bucket `erichedwards.com` → CloudFront distribution `E24IZ82JZT40L`
@@ -41,6 +41,30 @@ Static website for Erich Edwards, mortgage broker in Branson, MO. Single-page si
 - Amortization: CSV and XLSX (SheetJS) export
 - SheetJS loaded from CDN: `cdn.sheetjs.com/xlsx-0.20.3`
 
+## Dark Mode
+- Toggle button (sun/moon SVG) in nav bar, grouped with hamburger in `.nav-actions` wrapper
+- OS preference detection via `prefers-color-scheme` media query
+- Manual override saved to `localStorage`, persists across sessions
+- FOUC prevention: inline `<script>` in `<head>` sets `data-theme` before CSS renders
+- `[data-theme="dark"]` overrides all CSS custom properties (navy, blue, gray, white, borders, shadows)
+- Always-dark sections (hero, section-blue/guide, footer) have explicit overrides to stay dark in both modes
+- Logo icon keeps original gradient in dark mode
+- Canvas charts (`drawDonut()`, `drawChart()`) read theme via `isDark()` helper and adjust colors
+- Additional CSS vars added: `--border`, `--border-light`, `--bg-input`
+
+## Experience.com Reviews Widget
+- Replaces static testimonials in About section
+- Hidden in expandable drawer ("Show Client Reviews" button)
+- Two widget instances preloaded: light (`SREBYDI7CeUqHqGA5yOr1g`) and dark (`aOVSB4rWqwlHC-DSgn5C7Q`)
+- Loaded sequentially via id swap trick (widget script always targets `id='ss-custom-reviews-widget-root'`)
+- Light loads first, after 2s the root id is renamed and dark widget loads into a new root
+- Inactive widget kept off-screen (`position: absolute; left: -9999px`) to prevent re-render on theme toggle
+- Negative margin crop hides widget header (rating summary, bar chart) since that data is shown in About section
+- Crop values differ per theme and breakpoint (desktop vs mobile at 768px)
+- `MutationObserver` watches the light widget's `textContent` for pattern `Review{X.XX}Ratings{NNN}Total` and dynamically updates the About section rating + review count + JSON-LD structured data
+- API key: `wW5fdOnAg-Z7AVIrSVC5BbpdXFiefUaeyxxSf403ksZ9ONkrf2SF7KFqkiqjdmumYE7xhnk02i6zercl`
+- Widget config (colors, review count) managed in Experience.com dashboard (`app.experience.com` under Reviews Management > Widgets)
+
 ## SEO
 - Structured data: JSON-LD LocalBusiness schema
 - Canonical URL set
@@ -51,6 +75,8 @@ Static website for Erich Edwards, mortgage broker in Branson, MO. Single-page si
 - Nav uses `position: fixed` with 16px top padding on mobile to handle Android Chrome address bar
 - Donut chart scales proportionally using container width
 - Hamburger menu items have 1px borders with full-area tap targets
+- Theme toggle and hamburger grouped in `.nav-actions` flex container to stay docked right
+- Email icons use inline SVGs (not Unicode) for cross-platform consistency
 - Breakpoint: 768px
 
 ## Business Info
@@ -60,4 +86,4 @@ Static website for Erich Edwards, mortgage broker in Branson, MO. Single-page si
 - **Phone**: 417-353-6823
 - **Email**: info@erichedwards.com
 - **Address**: 500 W. Main Street, Suite 205A, Branson, MO 65616
-- **Rating**: 4.96/5 (753+ reviews)
+- **Rating**: Dynamic from Experience.com widget (fallback: 4.96/5, 753+ reviews)
