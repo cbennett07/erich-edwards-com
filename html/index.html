@@ -14,6 +14,7 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="canonical" href="https://erichedwards.com/">
+  <script>(function(){var t=localStorage.getItem('theme');if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -61,6 +62,24 @@
       --shadow: 0 2px 8px rgba(0,0,0,0.08);
       --shadow-lg: 0 4px 16px rgba(0,0,0,0.12);
       --radius: 8px;
+      --border: #d1d5db;
+      --border-light: #e5e7eb;
+      --bg-input: #ffffff;
+    }
+
+    [data-theme="dark"] {
+      --navy: #c5d5e8;
+      --blue: #5a9fd4;
+      --blue-light: #1a2a40;
+      --gray-light: #0f1a2b;
+      --gray: #9ca3af;
+      --gray-dark: #e5e7eb;
+      --white: #0d1520;
+      --shadow: 0 2px 8px rgba(0,0,0,0.3);
+      --shadow-lg: 0 4px 16px rgba(0,0,0,0.4);
+      --border: #2a3a4e;
+      --border-light: #1e2d3d;
+      --bg-input: #162030;
     }
 
     html { scroll-behavior: smooth; scroll-padding-top: 70px; }
@@ -100,6 +119,7 @@
     .nav-links { display: flex; gap: 1.5rem; list-style: none; }
     .nav-links a { text-decoration: none; color: var(--gray-dark); font-size: .9rem; font-weight: 500; transition: color .2s; }
     .nav-links a:hover { color: var(--blue); }
+    .nav-actions { display: flex; align-items: center; gap: .5rem; }
     .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
     .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--navy); margin: 5px 0; transition: .3s; }
 
@@ -165,6 +185,25 @@
     .testimonial p { font-style: italic; margin-bottom: .75rem; padding-top: .5rem; }
     .testimonial cite { font-style: normal; font-weight: 600; color: var(--navy); font-size: .9rem; }
 
+    /* ---- REVIEWS DRAWER ---- */
+    .reviews-toggle {
+      display: block; margin: 2rem auto 0; background: none; border: 2px solid var(--blue);
+      color: var(--blue); padding: .6rem 1.5rem; border-radius: var(--radius);
+      font-weight: 600; cursor: pointer; font-size: .9rem; transition: .2s;
+    }
+    .reviews-toggle:hover { background: var(--blue); color: var(--white); }
+    .reviews-drawer { margin-top: 1.5rem; overflow: hidden; max-height: 0; opacity: 0; transition: max-height .4s ease, opacity .4s ease; border: 1px solid var(--navy); border-radius: var(--radius); }
+    .reviews-drawer.visible { max-height: 5000px; opacity: 1; }
+    .reviews-drawer .reviews-light,
+    .reviews-drawer .reviews-dark { margin-top: -470px; }
+    @media (max-width: 768px) {
+      .reviews-drawer .reviews-light,
+      .reviews-drawer .reviews-dark { margin-top: -540px; }
+    }
+    .reviews-dark { display: none; }
+    [data-theme="dark"] .reviews-light { display: none; }
+    [data-theme="dark"] .reviews-dark { display: block; }
+
     /* ---- GUIDE / ACCORDION ---- */
     .accordion { max-width: 800px; margin: 0 auto; }
     .accordion-item {
@@ -205,8 +244,8 @@
     .calc-inputs .tax-row { margin-top: .5rem; }
     .calc-inputs .tax-row label { margin-top: 0; }
     .calc-inputs input, .calc-inputs select {
-      width: 100%; padding: .6rem .75rem; border: 1px solid #d1d5db; border-radius: 6px;
-      font-size: 1rem; transition: border-color .2s;
+      width: 100%; padding: .6rem .75rem; border: 1px solid var(--border); border-radius: 6px;
+      font-size: 1rem; transition: border-color .2s; background: var(--bg-input); color: var(--gray-dark);
     }
     .calc-inputs input:focus, .calc-inputs select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(45,109,168,.15); }
     .input-row { display: flex; gap: .75rem; }
@@ -215,7 +254,7 @@
     .rate-stepper input { border-radius: 6px 0 0 6px; border-right: none; flex: 1; }
     .rate-btns { display: flex; flex-direction: column; }
     .rate-btn {
-      background: var(--blue-light); border: 1px solid #d1d5db; color: var(--navy);
+      background: var(--blue-light); border: 1px solid var(--border); color: var(--navy);
       cursor: pointer; font-size: .55rem; padding: 0; width: 32px; flex: 1;
       display: flex; align-items: center; justify-content: center; transition: background .15s;
     }
@@ -224,7 +263,7 @@
     .rate-btn:last-child { border-radius: 0 0 6px 0; }
     .tax-row { display: flex; gap: .75rem; align-items: flex-start; }
     .tax-row > div { flex: 1; }
-    .tax-row select { width: 100%; padding: .6rem .5rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: .8rem; background: var(--blue-light); color: var(--navy); font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .tax-row select { width: 100%; padding: .6rem .5rem; border: 1px solid var(--border); border-radius: 6px; font-size: .8rem; background: var(--blue-light); color: var(--navy); font-weight: 600; cursor: pointer; white-space: nowrap; }
     .tax-row select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(45,109,168,.15); }
     .pmi-toggle { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; }
     .pmi-toggle input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--blue); }
@@ -236,7 +275,7 @@
     .monthly-total .amount { font-size: 2.25rem; font-weight: 800; color: var(--navy); }
     .monthly-total .label { color: var(--gray); font-size: .85rem; }
     .breakdown { display: flex; flex-direction: column; gap: 0; }
-    .breakdown-row { display: flex; justify-content: space-between; padding: .3rem 0; border-bottom: 1px solid #e5e7eb; font-size: .9rem; }
+    .breakdown-row { display: flex; justify-content: space-between; padding: .3rem 0; border-bottom: 1px solid var(--border-light); font-size: .9rem; }
     .breakdown-row:last-child { border-bottom: none; font-weight: 700; color: var(--navy); }
     .breakdown-row .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: .4rem; }
     .dot-pi { background: var(--navy); }
@@ -263,7 +302,7 @@
     .chart-legend .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
     .export-btns { display: flex; justify-content: center; gap: .75rem; margin-bottom: 1.25rem; }
     .export-btn {
-      background: var(--white); border: 1px solid #d1d5db; color: var(--navy); padding: .5rem 1.25rem;
+      background: var(--white); border: 1px solid var(--border); color: var(--navy); padding: .5rem 1.25rem;
       border-radius: 6px; font-size: .8rem; font-weight: 600; cursor: pointer; transition: .2s;
       display: inline-flex; align-items: center; gap: .4rem;
     }
@@ -275,7 +314,7 @@
       padding: .6rem .75rem; text-align: right; font-weight: 600;
     }
     .amort-table th:first-child { text-align: center; }
-    .amort-table td { padding: .5rem .75rem; text-align: right; border-bottom: 1px solid #e5e7eb; }
+    .amort-table td { padding: .5rem .75rem; text-align: right; border-bottom: 1px solid var(--border-light); background: var(--white); color: var(--gray-dark); }
     .amort-table td:first-child { text-align: center; }
     .amort-table tr:nth-child(even) { background: var(--gray-light); }
 
@@ -302,12 +341,45 @@
     }
     .footer strong { color: var(--white); }
 
+    /* ---- DARK MODE OVERRIDES (always-dark sections) ---- */
+    [data-theme="dark"] .hero { color: #fff; }
+    [data-theme="dark"] .hero .btn-white { background: rgba(255,255,255,.12); color: #fff; border: 2px solid rgba(255,255,255,.4); }
+    [data-theme="dark"] .hero .btn-outline { color: #fff; border-color: rgba(255,255,255,.6); }
+    [data-theme="dark"] .section-blue { color: #fff; }
+    [data-theme="dark"] .section-blue .section-title { color: #fff; }
+    [data-theme="dark"] .section-blue .section-subtitle { color: rgba(255,255,255,.8); }
+    [data-theme="dark"] .accordion-header { color: #fff; }
+    [data-theme="dark"] .accordion-body { color: rgba(255,255,255,.85); }
+    [data-theme="dark"] .footer { background: #0a1018; color: rgba(255,255,255,.7); }
+    [data-theme="dark"] .footer strong { color: #fff; }
+    [data-theme="dark"] .nav-logo .logo-icon { background: linear-gradient(135deg, #1a3a5c, #2d6da8); box-shadow: 0 2px 8px rgba(26,58,92,.35); }
+    [data-theme="dark"] .amort-table th { background: #1a2a40; color: #e5e7eb; }
+    [data-theme="dark"] .amort-table tr:nth-child(even) td { background: var(--gray-light); }
+    [data-theme="dark"] .section-contact { background: var(--gray-light); }
+    [data-theme="dark"] .nav-toggle span { background: var(--gray-dark); }
+    [data-theme="dark"] .chart-legend .swatch-principal { background: rgba(90,159,212,0.7); }
+    [data-theme="dark"] .chart-legend .swatch-interest { background: rgba(90,159,212,0.35); }
+    [data-theme="dark"] .chart-legend .swatch-balance { background: #9ca3af; }
+
+    /* ---- THEME TOGGLE ---- */
+    .theme-toggle {
+      background: none; border: none; cursor: pointer; padding: 6px;
+      color: var(--gray-dark); display: flex; align-items: center; justify-content: center;
+      border-radius: 6px; transition: background .2s;
+    }
+    .theme-toggle:hover { background: var(--blue-light); }
+    .theme-toggle svg { width: 20px; height: 20px; }
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
     /* ---- MOBILE ---- */
     @media (max-width: 768px) {
       .nav-inner { height: auto; padding: 16px 1.25rem 12px; }
       .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); flex-direction: column; padding: 1rem 1.5rem; box-shadow: var(--shadow-lg); gap: 0; }
       .nav-links.open { display: flex; }
-      .nav-links li { border: 1px solid #e5e7eb; border-radius: 6px; margin-bottom: .25rem; }
+      .nav-links li { border: 1px solid var(--border-light); border-radius: 6px; margin-bottom: .25rem; }
       .nav-links li:last-child { margin-bottom: 0; }
       .nav-links li a { display: block; padding: .75rem 1rem; font-size: 1.17rem; }
       .nav-toggle { display: block; }
@@ -367,9 +439,15 @@
         <li><a href="#calculator">Calculator</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </nav>
 
@@ -381,7 +459,7 @@
     <p class="nmls">NMLS# 264153</p>
     <div class="hero-buttons">
       <a href="tel:4173536823" class="btn btn-white">&#9742; Call 417-353-6823</a>
-      <a href="mailto:info@erichedwards.com" class="btn btn-outline">&#9993; Email Erich</a>
+      <a href="mailto:info@erichedwards.com" class="btn btn-outline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4 12 13 2 4"/></svg> Email Erich</a>
     </div>
   </section>
 
@@ -398,8 +476,8 @@
         </div>
         <div class="about-highlights">
           <div class="highlight-card">
-            <div class="rating"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.96 / 5</div>
-            <span>Based on 753+ verified reviews</span>
+            <div class="rating"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span id="ratingValue">4.96</span> / 5</div>
+            <span>Based on <span id="reviewCount">753</span>+ verified reviews</span>
           </div>
           <div class="highlight-card">
             <strong>Specialties</strong>
@@ -412,20 +490,11 @@
         </div>
       </div>
 
-      <!-- Testimonials -->
-      <div class="testimonials">
-        <div class="testimonial">
-          <p>"He is the greatest and would not want to work with anyone else!"</p>
-          <cite>— Brandy T., Seymour, MO</cite>
-        </div>
-        <div class="testimonial">
-          <p>"He went above and beyond to get the deal to the closing table on time."</p>
-          <cite>— Amber M., Long Lane, MO</cite>
-        </div>
-        <div class="testimonial">
-          <p>"Erich is top notch... great experience."</p>
-          <cite>— Jon H., Ozark, MO</cite>
-        </div>
+      <!-- Reviews Widget -->
+      <button class="reviews-toggle" id="reviewsToggle">Show Client Reviews</button>
+      <div class="reviews-drawer" id="reviewsDrawer">
+        <div class="reviews-light"><div id='ss-custom-reviews-widget-root'></div></div>
+        <div class="reviews-dark"><div id='reviews-dark-root'></div></div>
       </div>
     </div>
   </section>
@@ -589,7 +658,7 @@
                 <option value="1.23">Rogersville (1.23%)</option>
               </select>
               <div id="customRateWrap" style="display:none;margin-top:.25rem;">
-                <input type="text" id="customTaxRate" placeholder="e.g. 1.05" inputmode="decimal" style="width:100%;padding:.4rem .5rem;border:1px solid #d1d5db;border-radius:6px;font-size:.85rem;">
+                <input type="text" id="customTaxRate" placeholder="e.g. 1.05" inputmode="decimal" style="width:100%;padding:.4rem .5rem;border:1px solid var(--border);border-radius:6px;font-size:.85rem;background:var(--bg-input);color:var(--gray-dark);">
               </div>
               <span style="font-size:.75rem;font-style:italic;color:var(--gray);display:block;margin-top:.2rem;">(estimated)</span>
             </div>
@@ -634,9 +703,9 @@
         <div class="amort-chart">
           <canvas id="amortChart" height="280"></canvas>
           <div class="chart-legend">
-            <span><span class="swatch" style="background:rgba(26,58,92,0.7)"></span> Principal</span>
-            <span><span class="swatch" style="background:rgba(45,109,168,0.5)"></span> Interest</span>
-            <span><span class="swatch" style="background:#9ca3af"></span> Remaining Balance</span>
+            <span><span class="swatch swatch-principal" style="background:rgba(26,58,92,0.7)"></span> Principal</span>
+            <span><span class="swatch swatch-interest" style="background:rgba(45,109,168,0.5)"></span> Interest</span>
+            <span><span class="swatch swatch-balance" style="background:#9ca3af"></span> Remaining Balance</span>
           </div>
         </div>
         <div class="export-btns">
@@ -665,7 +734,7 @@
           <a href="tel:4173536823">417-353-6823</a>
         </div>
         <div class="contact-card">
-          <div class="icon">&#9993;</div>
+          <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4 12 13 2 4"/></svg></div>
           <h3>Email</h3>
           <a href="mailto:info@erichedwards.com">info@erichedwards.com</a>
         </div>
@@ -697,6 +766,96 @@
       a.addEventListener('click', function () {
         document.getElementById('navLinks').classList.remove('open');
       });
+    });
+
+    /* ---- THEME TOGGLE ---- */
+    (function () {
+      var html = document.documentElement;
+      var toggle = document.getElementById('themeToggle');
+      var userSet = localStorage.getItem('theme') !== null;
+
+      function setTheme(theme) {
+        html.setAttribute('data-theme', theme);
+      }
+
+      toggle.addEventListener('click', function () {
+        var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        setTheme(next);
+        localStorage.setItem('theme', next);
+        userSet = true;
+        if (typeof calculate === 'function') calculate();
+      });
+
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        if (!userSet) {
+          setTheme(e.matches ? 'dark' : 'light');
+          if (typeof calculate === 'function') calculate();
+        }
+      });
+    })();
+
+    /* ---- REVIEWS DRAWER ---- */
+    (function () {
+      var apiKey = 'wW5fdOnAg-Z7AVIrSVC5BbpdXFiefUaeyxxSf403ksZ9ONkrf2SF7KFqkiqjdmumYE7xhnk02i6zercl';
+      var src = 'https://widget.experience.com/custom_reviews_widget_script.js';
+
+      function loadWidget(widgetKey) {
+        var old = document.getElementById('ss-custom-reviews-widget-script');
+        if (old) old.remove();
+        var s = document.createElement('script');
+        s.id = 'ss-custom-reviews-widget-script';
+        s.src = src;
+        s.setAttribute('ss-custom-reviews-widget-api-key', apiKey);
+        s.setAttribute('widget-key', widgetKey);
+        document.getElementById('ss-custom-reviews-widget-root').parentElement.appendChild(s);
+      }
+
+      /* Load light widget first */
+      loadWidget('SREBYDI7CeUqHqGA5yOr1g');
+
+      /* After light widget loads, swap ids and load dark widget */
+      setTimeout(function () {
+        var lightRoot = document.getElementById('ss-custom-reviews-widget-root');
+        lightRoot.id = 'reviews-light-root';
+        document.getElementById('reviews-dark-root').id = 'ss-custom-reviews-widget-root';
+        loadWidget('aOVSB4rWqwlHC-DSgn5C7Q');
+      }, 2000);
+
+      /* Watch widget for rating data and update About section */
+      var ratingFound = false;
+      var observer = new MutationObserver(function () {
+        if (ratingFound) return;
+        var root = document.querySelector('.reviews-light');
+        if (!root) return;
+        var text = root.textContent || '';
+        /* Match "Review4.94Ratings767Total" pattern from widget */
+        var match = text.match(/Review(\d\.\d{1,2})Ratings(\d{3,})Total/);
+        if (match) {
+          var ratingVal = match[1];
+          var countVal = match[2];
+          ratingFound = true;
+          document.getElementById('ratingValue').textContent = ratingVal;
+          document.getElementById('reviewCount').textContent = countVal;
+          /* Also update structured data */
+          var ld = document.querySelector('script[type="application/ld+json"]');
+          if (ld) {
+            try {
+              var data = JSON.parse(ld.textContent);
+              data.aggregateRating.ratingValue = ratingVal;
+              data.aggregateRating.reviewCount = countVal;
+              ld.textContent = JSON.stringify(data, null, 2);
+            } catch (e) {}
+          }
+          observer.disconnect();
+        }
+      });
+      observer.observe(document.querySelector('.reviews-light'), { childList: true, subtree: true, characterData: true });
+    })();
+
+    document.getElementById('reviewsToggle').addEventListener('click', function () {
+      var d = document.getElementById('reviewsDrawer');
+      var visible = d.classList.toggle('visible');
+      this.textContent = visible ? 'Hide Client Reviews' : 'Show Client Reviews';
     });
 
     /* ---- ACCORDION ---- */
@@ -836,6 +995,8 @@
       el.addEventListener('blur', function () { formatInput(this); });
     });
 
+    function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+
     function drawDonut(principal, interest, tax, ins, pmi, total) {
       var canvas = document.getElementById('donutChart');
       var dpr = window.devicePixelRatio || 1;
@@ -849,11 +1010,13 @@
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, size, size);
 
+      var dark = isDark();
+      var piColor = dark ? '#5a9fd4' : '#1a3a5c';
       var scale = size / 280;
       var cx = size / 2, cy = size / 2, r = 90 * scale, lineW = 30 * scale;
       var slices = [
-        { val: principal, color: '#1a3a5c', label: 'Principal' },
-        { val: interest, color: '#1a3a5c', label: 'Interest' },
+        { val: principal, color: piColor, label: 'Principal' },
+        { val: interest, color: piColor, label: 'Interest' },
         { val: tax, color: '#f59e0b', label: 'Taxes' },
         { val: ins, color: '#10b981', label: 'Home Ins' }
       ];
@@ -878,12 +1041,12 @@
       });
 
       /* Center text */
-      ctx.fillStyle = '#1a3a5c';
+      ctx.fillStyle = dark ? '#c5d5e8' : '#1a3a5c';
       ctx.textAlign = 'center';
       ctx.font = '800 ' + Math.round(26 * scale) + 'px -apple-system, BlinkMacSystemFont, sans-serif';
       ctx.fillText('$' + Math.round(total).toLocaleString('en-US'), cx, cy - 2 * scale);
       ctx.font = '500 ' + Math.round(12 * scale) + 'px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.fillStyle = '#6b7280';
+      ctx.fillStyle = '#9ca3af';
       ctx.fillText('Monthly', cx, cy + 16 * scale);
 
       /* Labels — placed at midpoint of each arc, on the outer edge */
@@ -1000,11 +1163,12 @@
       var ch = h - pad.top - pad.bottom;
       var maxVal = loanAmount;
 
+      var dark = isDark();
       /* Grid lines */
-      ctx.strokeStyle = '#e5e7eb';
+      ctx.strokeStyle = dark ? '#2a3a4e' : '#e5e7eb';
       ctx.lineWidth = 1;
       ctx.font = '11px -apple-system, sans-serif';
-      ctx.fillStyle = '#6b7280';
+      ctx.fillStyle = dark ? '#9ca3af' : '#6b7280';
       ctx.textAlign = 'right';
       for (var g = 0; g <= 4; g++) {
         var gy = pad.top + ch - (g / 4) * ch;
@@ -1044,7 +1208,7 @@
       ctx.lineTo(xPos(n - 1), yPos(0));
       ctx.lineTo(xPos(0), yPos(0));
       ctx.closePath();
-      ctx.fillStyle = 'rgba(229,231,235,0.5)';
+      ctx.fillStyle = dark ? 'rgba(42,58,78,0.5)' : 'rgba(229,231,235,0.5)';
       ctx.fill();
 
       /* Cumulative principal (navy) */
@@ -1055,7 +1219,7 @@
       }
       ctx.lineTo(xPos(n - 1), yPos(0));
       ctx.closePath();
-      ctx.fillStyle = 'rgba(26,58,92,0.7)';
+      ctx.fillStyle = dark ? 'rgba(90,159,212,0.7)' : 'rgba(26,58,92,0.7)';
       ctx.fill();
 
       /* Cumulative interest (blue) stacked on top of principal */
@@ -1068,7 +1232,7 @@
         ctx.lineTo(xPos(i), yPos(cumPrincipal[i]));
       }
       ctx.closePath();
-      ctx.fillStyle = 'rgba(45,109,168,0.5)';
+      ctx.fillStyle = dark ? 'rgba(90,159,212,0.35)' : 'rgba(45,109,168,0.5)';
       ctx.fill();
 
       /* Balance line */
