@@ -787,7 +787,7 @@
         var annualTax = Math.round(price * rate / 100);
         document.getElementById('propertyTax').value = annualTax.toLocaleString('en-US');
       }
-      var annualIns = Math.round(price * 0.003);
+      var annualIns = Math.round(price * 0.0035);
       document.getElementById('homeInsurance').value = annualIns.toLocaleString('en-US');
       autoPMI();
     });
