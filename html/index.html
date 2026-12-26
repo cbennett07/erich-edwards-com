@@ -1530,6 +1530,9 @@
 
         var submission = new FormData(form);
         if (facebookAdVisit) submission.set('Traffic source', 'Facebook paid ad');
+        var campaign = (campaignTags.get('utm_campaign') || '').trim().slice(0, 100);
+        if (campaign) submission.set('Campaign', campaign);
+
 
         fetch(FORMSPREE, {
           method: 'POST',
