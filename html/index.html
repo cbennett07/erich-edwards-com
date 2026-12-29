@@ -456,7 +456,8 @@
     .contact-modal .form-status.success { color: #10b981; }
     .contact-modal .form-status.error { color: #ef4444; }
     @media (max-width: 768px) {
-      .contact-modal-overlay { display: none !important; }
+      .contact-modal { width: calc(100% - 1.5rem); padding: 1.25rem; max-height: 85vh; max-height: 85dvh; }
+      .contact-modal .modal-sub { margin-bottom: .75rem; }
     }
 
     /* ---- MOBILE ---- */
@@ -836,9 +837,9 @@
 
   <!-- CONTACT MODAL -->
   <div class="contact-modal-overlay" id="contactModal">
-    <div class="contact-modal">
+    <div class="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
       <button class="close-modal" id="modalClose" aria-label="Close">&times;</button>
-      <h3>Send Erich a Message</h3>
+      <h3 id="contactModalTitle">Send Erich a Message</h3>
       <p class="modal-sub">Fill out the form below and he'll get back to you shortly.</p>
       <form id="contactForm">
         <label for="cfName">Name *</label>
@@ -850,8 +851,9 @@
         <label for="cfMessage">Message *</label>
         <textarea id="cfMessage" name="message" required></textarea>
         <button type="submit" class="btn-submit" id="cfSubmit">Send Message</button>
-        <div class="form-status" id="cfStatus"></div>
+        <div class="form-status" id="cfStatus" role="status" aria-live="polite"></div>
       </form>
+      <p class="modal-sub" style="text-align:center; margin: .75rem 0 0;">Prefer your email app? <a href="mailto:info@erichedwards.com" id="directEmailFallback">Email Erich directly</a>.</p>
     </div>
   </div>
 
@@ -1495,13 +1497,22 @@
       }
       var FORMSPREE = 'https://formspree.io/f/xaqdprld';
 
-      function isDesktop() { return window.innerWidth >= 768; }
+      var returnFocus = null;
+      var campaign = (campaignTags.get('utm_campaign') || '').trim().slice(0, 100);
+      var emailDetails = [];
+      if (facebookAdVisit) emailDetails.push('Traffic source: Facebook paid ad');
+      if (campaign) emailDetails.push('Campaign: ' + campaign);
+      if (emailDetails.length) {
+        document.getElementById('directEmailFallback').href += '?body=' + encodeURIComponent('\n\n' + emailDetails.join('\n'));
+      }
 
       function openModal(e) {
-        if (!isDesktop()) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
+        returnFocus = e.currentTarget;
         overlay.classList.add('active');
-        document.getElementById('cfName').focus();
+        if (window.innerWidth >= 769) document.getElementById('cfName').focus();
+        else document.getElementById('modalClose').focus();
       }
 
       function closeModal() {
@@ -1510,6 +1521,7 @@
         status.textContent = '';
         status.className = 'form-status';
         submitBtn.disabled = false;
+        if (returnFocus) { returnFocus.focus(); returnFocus = null; }
       }
 
       document.getElementById('heroEmailBtn').addEventListener('click', openModal);
@@ -1530,7 +1542,6 @@
 
         var submission = new FormData(form);
         if (facebookAdVisit) submission.set('Traffic source', 'Facebook paid ad');
-        var campaign = (campaignTags.get('utm_campaign') || '').trim().slice(0, 100);
         if (campaign) submission.set('Campaign', campaign);
 
 
